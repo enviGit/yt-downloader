@@ -1,15 +1,31 @@
 {
   "name": "yt-downloader",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.3.0",
+  "description": "Cross-platform desktop app for downloading YouTube videos and audio",
+  "author": "Pawel Trojanski",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enviGit/yt-downloader.git"
+  },
   "type": "module",
   "scripts": {
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "fetch:yt-dlp": "node scripts/fetch-yt-dlp.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@tauri-apps/cli": "^2"
   },
   "dependencies": {
     "@tauri-apps/plugin-dialog": "^2.7.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

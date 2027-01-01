@@ -1,41 +1,48 @@
+:root,
+.theme-orchid-plum {
+  --primary: #e46cff; --bg-color: #2e0f35; --text-main: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(0, 0, 0, 0.2);
+  --btn-text: #000000;
+  color-scheme: dark; --success: #8ff0b0; --danger: #ffb4ab; --popover: color-mix(in srgb, var(--bg-color) 88%, white);
+}
+
 .theme-neon-violet {
   --primary: #c8ff3d; --bg-color: #2d1b69; --text-main: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1);
-  --input-bg: rgba(0, 0, 0, 0.2); --placeholder: rgba(255, 255, 255, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(0, 0, 0, 0.2);
   --btn-text: #000000;
+  color-scheme: dark; --success: #8ff0b0; --danger: #ffb4ab; --popover: color-mix(in srgb, var(--bg-color) 88%, white);
 }
 
 .theme-mint-graphite {
   --primary: #b8f7e4; --bg-color: #25272c; --text-main: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1);
-  --input-bg: rgba(0, 0, 0, 0.2); --placeholder: rgba(255, 255, 255, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(0, 0, 0, 0.2);
   --btn-text: #000000;
+  color-scheme: dark; --success: #8ff0b0; --danger: #ffb4ab; --popover: color-mix(in srgb, var(--bg-color) 88%, white);
 }
 
 .theme-lime-olive {
   --primary: #cfff74; --bg-color: #2f3a1d; --text-main: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1);
-  --input-bg: rgba(0, 0, 0, 0.2); --placeholder: rgba(255, 255, 255, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(0, 0, 0, 0.2);
   --btn-text: #000000;
-}
-
-.theme-orchid-plum {
-  --primary: #e46cff; --bg-color: #2e0f35; --text-main: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1);
-  --input-bg: rgba(0, 0, 0, 0.2); --placeholder: rgba(255, 255, 255, 0.5);
-  --btn-text: #000000;
+  color-scheme: dark; --success: #8ff0b0; --danger: #ffb4ab; --popover: color-mix(in srgb, var(--bg-color) 88%, white);
 }
 
 .theme-orange-vanilla {
   --primary: #fc6c26; --bg-color: #fff4d6; --text-main: #25272c;
-  --glass-bg: rgba(0, 0, 0, 0.05); --glass-border: rgba(0, 0, 0, 0.1);
-  --input-bg: rgba(255, 255, 255, 0.5); --placeholder: rgba(0, 0, 0, 0.5);
-  --btn-text: #ffffff;
+  --glass-bg: rgba(0, 0, 0, 0.05);
+  --input-bg: rgba(255, 255, 255, 0.5);
+  --btn-text: #25272c;
+  color-scheme: light; --success: #0f5a30; --danger: #a11a14; --popover: #ffffff;
 }
 
 .theme-indigo-lilac {
   --primary: #5b3df5; --bg-color: #e8deff; --text-main: #2e0f35;
-  --glass-bg: rgba(0, 0, 0, 0.05); --glass-border: rgba(0, 0, 0, 0.1);
-  --input-bg: rgba(255, 255, 255, 0.5); --placeholder: rgba(0, 0, 0, 0.5);
+  --glass-bg: rgba(0, 0, 0, 0.05);
+  --input-bg: rgba(255, 255, 255, 0.5);
   --btn-text: #ffffff;
+  color-scheme: light; --success: #0f5a30; --danger: #a11a14; --popover: #ffffff;
 }

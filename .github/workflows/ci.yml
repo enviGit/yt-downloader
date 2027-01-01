@@ -1,0 +1,80 @@
+name: CI
+on:
+  push:
+    branches: [main, dev, "claude/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  backend:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.platform }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev
+
+      - name: Install FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+
+      - name: Install FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg --no-progress -y
+
+      - name: Fetch the yt-dlp sidecar
+        shell: bash
+        run: |
+          node scripts/fetch-yt-dlp.mjs
+          binary=$(find "$PWD/src-tauri/binaries" -name "yt-dlp-$(rustc -vV | sed -n 's/^host: //p')*")
+          if [ "$RUNNER_OS" = "Windows" ]; then binary=$(cygpath -w "$binary"); fi
+          echo "YT_DLP=$binary" >> "$GITHUB_ENV"
+
+      - run: cargo fmt --check
+        working-directory: src-tauri
+
+      - run: cargo clippy --locked --all-targets -- -D warnings
+        working-directory: src-tauri
+
+      - run: cargo test --locked -- --include-ignored
+        working-directory: src-tauri

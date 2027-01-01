@@ -1,0 +1,90 @@
+{
+ "id": "portrait",
+ "title": "portrait",
+ "extractor": "youtube",
+ "extractor_key": "Youtube",
+ "webpage_url": "https://www.youtube.com/watch?v=portrait",
+ "formats": [
+  {
+   "format_id": "139",
+   "url": "https://example.test/139",
+   "ext": "m4a",
+   "vcodec": "none",
+   "acodec": "mp4a.40.5",
+   "abr": 48,
+   "tbr": 48,
+   "protocol": "https"
+  },
+  {
+   "format_id": "140",
+   "url": "https://example.test/140",
+   "ext": "m4a",
+   "vcodec": "none",
+   "acodec": "mp4a.40.2",
+   "abr": 129,
+   "tbr": 129,
+   "protocol": "https"
+  },
+  {
+   "format_id": "251",
+   "url": "https://example.test/251",
+   "ext": "webm",
+   "vcodec": "none",
+   "acodec": "opus",
+   "abr": 135,
+   "tbr": 135,
+   "protocol": "https"
+  },
+  {
+   "format_id": "18",
+   "url": "https://example.test/18",
+   "ext": "mp4",
+   "width": 640,
+   "height": 360,
+   "vcodec": "avc1.42001E",
+   "acodec": "mp4a.40.2",
+   "fps": 30,
+   "tbr": 500,
+   "protocol": "https"
+  },
+  {
+   "format_id": "135",
+   "url": "https://example.test/135",
+   "ext": "mp4",
+   "width": 480,
+   "height": 854,
+   "vcodec": "avc1.4d401f",
+   "acodec": "none",
+   "fps": 30,
+   "vbr": 700,
+   "tbr": 700,
+   "protocol": "https"
+  },
+  {
+   "format_id": "136",
+   "url": "https://example.test/136",
+   "ext": "mp4",
+   "width": 720,
+   "height": 1280,
+   "vcodec": "avc1.4d401f",
+   "acodec": "none",
+   "fps": 30,
+   "vbr": 1500,
+   "tbr": 1500,
+   "protocol": "https"
+  },
+  {
+   "format_id": "137",
+   "url": "https://example.test/137",
+   "ext": "mp4",
+   "width": 1080,
+   "height": 1920,
+   "vcodec": "avc1.640028",
+   "acodec": "none",
+   "fps": 30,
+   "vbr": 3000,
+   "tbr": 3000,
+   "protocol": "https"
+  }
+ ]
+}

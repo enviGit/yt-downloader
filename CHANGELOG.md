@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+### Fixed
+
+- The playlist list no longer shows an unnecessary horizontal scrollbar during a download.
+
 ## 0.3.0
 
 ### Added

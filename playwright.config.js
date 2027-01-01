@@ -9,5 +9,6 @@ export default defineConfig({
   use: {
     viewport: { width: 820, height: 780 },
     trace: 'retain-on-failure',
+    launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] },
   },
 });

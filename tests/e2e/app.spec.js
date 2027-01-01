@@ -211,6 +211,38 @@ for (const language of Object.keys(translations)) {
   });
 }
 
+for (const width of [560, 820]) {
+  test(`lists never show a horizontal scrollbar at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 780 });
+    const app = await openApp(page);
+    const tallestScrollbar = (selector) =>
+      page.locator(selector).evaluate(async (node) => {
+        const spinner = node.querySelector('.spinner')?.getAnimations()[0];
+        spinner?.pause();
+        const heights = [0, 100, 200, 300].map((time) => {
+          if (spinner) spinner.currentTime = time;
+          return node.offsetHeight - node.clientHeight - node.clientTop * 2;
+        });
+        return Math.max(...heights);
+      });
+
+    for (const id of ['language', 'theme', 'quality']) {
+      await page.locator(`#${id}-select button`).first().click();
+      expect(await tallestScrollbar(`#${id}-select .select-options`)).toBe(0);
+      await page.keyboard.press('Escape');
+    }
+
+    await app.start('https://www.youtube.com/playlist?list=PLabc');
+    for (let index = 1; index <= 12; index += 1) {
+      await app.emit({ kind: 'item', title: `${index} ${'long title '.repeat(20)}`, index, total: 12 });
+      if (index === 2 || index === 12) expect(await tallestScrollbar('#playlist-items')).toBe(0);
+      await app.emit({ kind: 'itemDone', path: `/a/${index}.mp4` });
+    }
+    const scrolls = await page.locator('#playlist-items').evaluate((node) => node.scrollHeight > node.clientHeight);
+    expect(scrolls).toBe(true);
+  });
+}
+
 const luminance = ([r, g, b]) =>
   [r, g, b]
     .map((channel) => channel / 255)

@@ -1,6 +1,6 @@
 [package]
 name = "yt-downloader"
-version = "0.2.3"
+version = "0.3.0"
 description = "Cross-platform desktop app for downloading YouTube videos and audio"
 authors = ["Pawel Trojanski"]
 license = "MIT"

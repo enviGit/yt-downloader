@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -46,11 +46,13 @@ const scenes = {
   },
 };
 
+const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+
 await mkdir(OUTPUT, { recursive: true });
 const browser = await chromium.launch();
 for (const [name, { height, storage, run }] of Object.entries(scenes)) {
   const page = await browser.newPage({ viewport: { width: 820, height }, deviceScaleFactor: 2 });
-  const app = await openApp(page, { storage, version: '0.2.3' });
+  const app = await openApp(page, { storage, version });
   await run(app, page);
   await page.waitForTimeout(600);
   await page.screenshot({ path: join(OUTPUT, `${name}.png`) });

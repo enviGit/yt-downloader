@@ -1,7 +1,7 @@
 {
   "name": "yt-downloader",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Cross-platform desktop app for downloading YouTube videos and audio",
   "author": "Pawel Trojanski",
   "license": "MIT",

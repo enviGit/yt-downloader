@@ -99,7 +99,9 @@ Run `npx playwright install chromium` once before the interface tests. The `--in
 
 ### Releasing
 
-Push a `v*` tag. The workflow fetches the latest yt-dlp, builds for Windows and macOS, and publishes the release.
+1. Run `node update-version.js x.y.z` and add an `## x.y.z` section to [CHANGELOG.md](CHANGELOG.md).
+2. Push a `vx.y.z` tag. The workflow fetches the latest yt-dlp, builds for Windows and macOS, and creates a draft release with the changelog section as notes.
+3. Test the installers and publish the draft.
 
 ## Architecture
 

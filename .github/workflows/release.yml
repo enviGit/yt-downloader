@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: [src-tauri/tauri.conf.json]
   pull_request:
-    paths: [src-tauri/tauri.conf.json, .github/workflows/release.yml]
+    paths: [src-tauri/tauri.conf.json, .github/workflows/release.yml, scripts/verify-installer.sh]
   workflow_dispatch:
 
 concurrency:
@@ -97,6 +97,10 @@ jobs:
         with:
           releaseId: ${{ needs.draft.outputs.release_id }}
           args: --verbose
+
+      - name: Install and start the app
+        shell: bash
+        run: scripts/verify-installer.sh
 
       - name: Upload the installers for testing
         if: github.event_name == 'pull_request'

@@ -1,273 +1,154 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>YT Downloader</title>
-        <link rel="stylesheet" href="themes.css" />
-        <link rel="stylesheet" href="styles.css" />
-    </head>
-    <body>
-        <div class="glass-container">
-            <header class="top-bar">
-                <div class="dropdown-wrapper">
-                    <span class="dropdown-label" data-i18n="languageLabel"
-                        >Language</span
-                    >
-                    <div class="custom-select">
-                        <div class="select-trigger" id="language-trigger">
-                            <span class="flag-icon flag-en"></span>EN
-                        </div>
-                        <div class="select-options">
-                            <div class="option lang-option" data-value="en">
-                                <span class="flag-icon flag-en"></span>EN
-                            </div>
-                            <div class="option lang-option" data-value="es">
-                                <span class="flag-icon flag-es"></span>ES
-                            </div>
-                            <div class="option lang-option" data-value="fr">
-                                <span class="flag-icon flag-fr"></span>FR
-                            </div>
-                            <div class="option lang-option" data-value="de">
-                                <span class="flag-icon flag-de"></span>DE
-                            </div>
-                            <div class="option lang-option" data-value="it">
-                                <span class="flag-icon flag-it"></span>IT
-                            </div>
-                            <div class="option lang-option" data-value="pt">
-                                <span class="flag-icon flag-pt"></span>PT
-                            </div>
-                            <div class="option lang-option" data-value="pl">
-                                <span class="flag-icon flag-pl"></span>PL
-                            </div>
-                            <div class="option lang-option" data-value="zh">
-                                <span class="flag-icon flag-zh"></span>ZH
-                            </div>
-                            <div class="option lang-option" data-value="ja">
-                                <span class="flag-icon flag-ja"></span>JA
-                            </div>
-                            <div class="option lang-option" data-value="ko">
-                                <span class="flag-icon flag-ko"></span>KO
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT Downloader</title>
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="themes.css" />
+    <link rel="stylesheet" href="flags.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" /></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3z" /></symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24"><circle cx="7" cy="17.5" r="2.5" /><circle cx="17" cy="15.5" r="2.5" /><path d="M9.5 17.5V6.5l10-2v11" /></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2.5 2.5h7A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.4 4.5" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" /></symbol>
+    </svg>
 
-                <div class="dropdown-wrapper">
-                    <span class="dropdown-label" data-i18n="themeLabel"
-                        >Theme</span
-                    >
-                    <div class="custom-select">
-                        <div class="select-trigger" id="theme-trigger">
-                            <div
-                                class="theme-circle"
-                                style="--c-bg: #2e0f35; --c-pri: #e46cff"
-                            ></div>
-                            Orchid & Plum
-                        </div>
-                        <div class="select-options">
-                            <div class="optgroup-label" data-i18n="darkThemes">
-                                Dark Themes
-                            </div>
-                            <div
-                                class="option theme-option"
-                                data-value="theme-orchid-plum"
-                            >
-                                <div
-                                    class="theme-circle"
-                                    style="--c-bg: #2e0f35; --c-pri: #e46cff"
-                                ></div>
-                                Orchid & Plum
-                            </div>
-                            <div
-                                class="option theme-option"
-                                data-value="theme-neon-violet"
-                            >
-                                <div
-                                    class="theme-circle"
-                                    style="--c-bg: #2d1b69; --c-pri: #c8ff3d"
-                                ></div>
-                                Neon & Violet
-                            </div>
-                            <div
-                                class="option theme-option"
-                                data-value="theme-mint-graphite"
-                            >
-                                <div
-                                    class="theme-circle"
-                                    style="--c-bg: #25272c; --c-pri: #b8f7e4"
-                                ></div>
-                                Mint & Graphite
-                            </div>
-                            <div
-                                class="option theme-option"
-                                data-value="theme-lime-olive"
-                            >
-                                <div
-                                    class="theme-circle"
-                                    style="--c-bg: #2f3a1d; --c-pri: #cfff74"
-                                ></div>
-                                Lime & Olive
-                            </div>
-
-                            <div class="optgroup-label" data-i18n="lightThemes">
-                                Light Themes
-                            </div>
-                            <div
-                                class="option theme-option"
-                                data-value="theme-indigo-lilac"
-                            >
-                                <div
-                                    class="theme-circle"
-                                    style="--c-bg: #e8deff; --c-pri: #5b3df5"
-                                ></div>
-                                Indigo & Lilac
-                            </div>
-                            <div
-                                class="option theme-option"
-                                data-value="theme-orange-vanilla"
-                            >
-                                <div
-                                    class="theme-circle"
-                                    style="--c-bg: #fff4d6; --c-pri: #fc6c26"
-                                ></div>
-                                Orange & Vanilla
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </header>
-
-            <main class="content">
-                <h1 id="main-title" data-i18n="titleVideo">Download Video</h1>
-
-                <div class="input-group">
-                    <input
-                        type="url"
-                        id="url-input"
-                        placeholder="Paste YouTube link..."
-                    />
-                    <button id="download-btn" data-i18n="download">
-                        Download
-                    </button>
-                </div>
-
-                <div class="settings-panel">
-                    <div class="radio-group">
-                        <label>
-                            <input
-                                type="radio"
-                                name="format"
-                                value="video"
-                                id="format-video"
-                            />
-                            <span class="custom-radio"></span>
-                            <span data-i18n="video">Video MP4</span>
-                        </label>
-                        <label>
-                            <input
-                                type="radio"
-                                name="format"
-                                value="audio"
-                                id="format-audio"
-                            />
-                            <span class="custom-radio"></span>
-                            <span data-i18n="audio">Audio MP3</span>
-                        </label>
-
-                        <div
-                            class="custom-select"
-                            style="width: auto; margin-left: 10px"
-                        >
-                            <div
-                                class="select-trigger secondary-btn"
-                                id="quality-trigger"
-                                style="
-                                    padding: 6px 12px;
-                                    font-size: 12px;
-                                    border-radius: 8px;
-                                "
-                            >
-                                Best Quality
-                            </div>
-                            <div
-                                class="select-options"
-                                id="quality-options"
-                                style="width: 150px"
-                            >
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="folder-picker-row">
-                        <button id="select-folder-btn" class="secondary-btn">
-                            📁
-                            <span data-i18n="chooseFolder">Choose Folder</span>
-                        </button>
-                        <span
-                            id="selected-folder-path"
-                            class="path-display"
-                            data-i18n="defaultFolder"
-                            >Default (Downloads)</span
-                        >
-                        <button
-                            id="reset-folder-btn"
-                            class="reset-btn hidden"
-                            title="Reset to Default Folder"
-                        >
-                            ✖
-                        </button>
-                    </div>
-                </div>
-
-                <div id="progress-container" class="progress-container">
-                    <div id="progress-bar" class="progress-bar"></div>
-                </div>
-                <div id="progress-stats" class="progress-stats hidden">
-                    <span id="progress-percent">0%</span>
-                    <span id="progress-speed">0 MB/s</span>
-                    <span id="progress-eta">ETA: --:--</span>
-                </div>
-
-                <p id="status-message"></p>
-
-                <div id="playlist-container" class="playlist-container hidden">
-                    <div class="preview-header">
-                        <span class="dropdown-label" data-i18n="playlistLabel"
-                            >Playlist Progress</span
-                        >
-                    </div>
-                    <ul id="playlist-items" class="playlist-items-list"></ul>
-                </div>
-
-                <div id="media-preview" class="media-preview hidden">
-                    <div class="preview-header">
-                        <span class="dropdown-label" data-i18n="previewLabel"
-                            >Media Preview</span
-                        >
-                    </div>
-                    <div class="player-wrapper">
-                        <video
-                            id="video-player"
-                            class="player-element hidden"
-                            controls
-                        ></video>
-                        <audio
-                            id="audio-player"
-                            class="player-element hidden"
-                            controls
-                        ></audio>
-                    </div>
-                </div>
-
-                <div class="update-section">
-                    <span id="update-status"></span>
-                    <button id="check-update-btn" data-i18n="checkUpdate">
-                        Check for updates
-                    </button>
-                </div>
-            </main>
+    <div class="shell">
+      <header class="top-bar">
+        <div class="brand">
+          <img src="assets/app-icon.svg" alt="" width="40" height="40" />
+          <span>YT Downloader</span>
         </div>
-        <script type="module" src="main.js"></script>
-    </body>
+        <div class="preferences">
+          <span id="language-label" class="visually-hidden" data-i18n="languageLabel">Language</span>
+          <div id="language-select" class="select" data-label="language-label"></div>
+          <span id="theme-label" class="visually-hidden" data-i18n="themeLabel">Theme</span>
+          <div id="theme-select" class="select" data-label="theme-label"></div>
+        </div>
+      </header>
+
+      <main class="card">
+        <h1 id="main-title">Download Video</h1>
+
+        <form id="download-form" novalidate>
+          <div class="url-row">
+            <div class="url-field">
+              <svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>
+              <input
+                id="url-input"
+                type="url"
+                autocomplete="off"
+                spellcheck="false"
+                autofocus
+                aria-describedby="url-hint"
+              />
+            </div>
+            <button id="submit-btn" class="primary" type="submit" disabled data-i18n="download">Download</button>
+            <button id="cancel-btn" class="ghost" type="button" hidden data-i18n="cancel">Cancel</button>
+          </div>
+          <p id="url-hint" class="hint" data-i18n="invalidUrl" hidden></p>
+
+          <fieldset id="options">
+            <div id="scope" class="scope" role="radiogroup" aria-labelledby="scope-label" hidden>
+              <span id="scope-label" data-i18n="scopeLabel">This link belongs to a playlist</span>
+              <div class="segmented">
+                <label><input type="radio" name="scope" value="video" checked /><span data-i18n="scopeVideo">This video only</span></label>
+                <label><input type="radio" name="scope" value="playlist" /><span data-i18n="scopePlaylist">Whole playlist</span></label>
+              </div>
+            </div>
+
+            <div class="options-grid">
+              <div class="field" role="radiogroup" aria-labelledby="format-label">
+                <span id="format-label" class="field-label" data-i18n="formatLabel">Format</span>
+                <div class="segmented">
+                  <label>
+                    <input type="radio" name="format" value="video" />
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-video" /></svg><span data-i18n="video">Video MP4</span></span>
+                  </label>
+                  <label>
+                    <input type="radio" name="format" value="audio" />
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-audio" /></svg><span data-i18n="audio">Audio MP3</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <span id="quality-label" class="field-label" data-i18n="qualityLabel">Quality</span>
+                <div id="quality-select" class="select" data-label="quality-label"></div>
+              </div>
+
+              <div class="field field-wide">
+                <span id="folder-label" class="field-label" data-i18n="folderLabel">Save to</span>
+                <div class="folder-row">
+                  <button id="folder-btn" class="folder" type="button" data-i18n-title="chooseFolder" aria-labelledby="folder-label folder-path">
+                    <svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg>
+                    <span id="folder-path"></span>
+                  </button>
+                  <button id="folder-reset" class="icon-btn" type="button" data-i18n-title="resetFolder" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+
+        <section id="activity" class="activity" hidden>
+          <div class="activity-head">
+            <strong id="item-title"></strong>
+            <span id="item-position"></span>
+          </div>
+          <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="item-title">
+            <div id="progress-bar"></div>
+          </div>
+          <div class="activity-stats">
+            <span id="progress-stage"></span>
+            <span id="progress-speed"></span>
+            <span id="progress-eta"></span>
+            <span id="progress-percent"></span>
+          </div>
+        </section>
+
+        <div id="status" class="status" role="status" hidden>
+          <p id="status-message"></p>
+          <details id="status-details" hidden>
+            <summary data-i18n="details">Technical details</summary>
+            <pre id="status-log"></pre>
+          </details>
+        </div>
+
+        <section id="playlist" class="panel" hidden>
+          <h2 data-i18n="playlistLabel">Playlist Progress</h2>
+          <ol id="playlist-items"></ol>
+        </section>
+
+        <section id="preview" class="panel" hidden>
+          <div class="preview-head">
+            <h2 id="preview-name"></h2>
+            <button id="reveal-btn" class="ghost small" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg>
+              <span data-i18n="showInFolder">Show in folder</span>
+            </button>
+          </div>
+          <video id="video-player" controls preload="metadata" hidden></video>
+          <audio id="audio-player" controls preload="metadata" hidden></audio>
+        </section>
+      </main>
+
+      <footer>
+        <span id="app-version"></span>
+        <span id="update-status" role="status"></span>
+        <button id="update-btn" class="text-btn" type="button" data-i18n="checkUpdate">Check for updates</button>
+      </footer>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
 </html>

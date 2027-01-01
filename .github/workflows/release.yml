@@ -24,17 +24,20 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install frontend dependencies
-        run: npm install
+        run: npm ci
 
       - name: Clean
         if: runner.os == 'Windows'
         run: cd src-tauri && cargo clean
+
+      - name: Fetch the latest yt-dlp
+        run: npm run fetch:yt-dlp
 
       - name: Prune unused binaries
         shell: bash

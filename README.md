@@ -101,8 +101,9 @@ Run `npx playwright install chromium` once before the interface tests. The `--in
 
 1. Run `node update-version.js x.y.z` and add an `## x.y.z` section to [CHANGELOG.md](CHANGELOG.md).
 2. Open a pull request. The workflow builds the installers and attaches them to the run, so you can test them.
-3. Merge it into `main`. The workflow builds again with the latest yt-dlp and creates a draft release with the changelog section as notes.
-4. Publish the draft. GitHub creates the tag.
+3. Merge it into `main`. The workflow builds again with the latest yt-dlp, starts the installed app on Windows and macOS, and publishes the release with the changelog section as notes. If any step fails, the release stays a draft.
+
+Running the workflow manually only creates or refreshes the draft.
 
 ## Architecture
 
